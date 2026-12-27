@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#05080d">
+<title>DARK RESET</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="top-title" id="pageTitle"><span id="pageTitleText" data-i18n="nav.home">Inicio</span>
+  <button class="gear-btn" id="gearBtn" type="button" onclick="openSettings()" aria-label="Ajustes">
+    <svg viewBox="0 0 24 24"><path d="M12 8.2a3.8 3.8 0 1 0 0 7.6 3.8 3.8 0 0 0 0-7.6Z"/><path d="m19.4 13.5 1.2.9-1.2 2.1-1.4-.5a7.8 7.8 0 0 1-1.5.9l-.2 1.5h-2.5l-.3-1.5a7.8 7.8 0 0 1-1.6-.9l-1.4.5-1.2-2.1 1.2-.9a7 7 0 0 1 0-1.8l-1.2-.9 1.2-2.1 1.4.5a7.8 7.8 0 0 1 1.6-.9l.3-1.5h2.5l.2 1.5a7.8 7.8 0 0 1 1.5.9l1.4-.5 1.2 2.1-1.2.9a7 7 0 0 1 0 1.8Z"/></svg>
+  </button>
+</div>
+
+<main>
+  <!-- INICIO -->
+  <section class="view active" id="home">
+    <div class="hero">
+      <div class="logo-wrap"><img src="logo.png" alt="DARK RESET"></div>
+      <div>
+        <div class="brand">DARK RESET</div>
+        <div class="sub" data-i18n="home.sub">Panel iOS · DARK RESET</div>
+        <div class="version" id="homeVersion">—</div>
+      </div>
+    </div>
+
+    <div class="menu-card" role="button" tabindex="0" onclick="show('functions')">
+      <div class="menu-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7.5"/><path d="M12 2v5M12 17v5M2 12h5M17 12h5"/></svg></div>
+      <div class="menu-copy"><strong data-i18n="menu.functions">Funciones</strong><span data-i18n="menu.functionsSub">Head · Neck · Balas Mágicas · Drag Neck</span></div>
+      <div class="chevron">›</div>
+    </div>
+
+    <div class="menu-card" role="button" tabindex="0" onclick="show('skin')">
+      <div class="menu-icon purple"><svg viewBox="0 0 24 24" style="fill:currentColor;stroke:none"><path d="M8 4 4 6 2 11l4 2 2-3v10h12V10l2 3 4-2-2-5-4-2c-1 2-3 3-6 3S9 6 8 4z"/></svg></div>
+      <div class="menu-copy"><strong>Skin Changer</strong><span data-i18n="menu.skinSub">Outfits y skins en vivo</span></div>
+      <div class="chevron">›</div>
+    </div>
+
+    <div class="menu-card" role="button" tabindex="0" onclick="show('holograms')">
+      <div class="menu-icon"><svg viewBox="0 0 24 24"><path d="M12 2 3.5 7v10L12 22l8.5-5V7L12 2Z"/><path d="m3.5 7 8.5 5 8.5-5M12 12v10M7.5 4.7l9 5.2M16.5 4.7l-9 5.2"/></svg></div>
+      <div class="menu-copy"><strong data-i18n="menu.holograms">Hologramas</strong><span data-i18n="menu.hologramsSub">Activa o desactiva tus hologramas</span></div>
+      <div class="chevron">›</div>
+    </div>
+
+    <div class="menu-card" role="button" tabindex="0" onclick="show('patches')">
+      <div class="menu-icon green"><svg viewBox="0 0 24 24"><path d="M4 7h16v13H4z"/><path d="M8 7V4h8v3M9 12h6M9 16h6"/></svg></div>
+      <div class="menu-copy"><strong data-i18n="menu.patches">Patch Manager</strong><span data-i18n="menu.patchesSub">Módulos autorizados · paquetes .3106</span></div>
+      <div class="chevron">›</div>
+    </div>
+  </section>
+
+  <!-- FUNCIONES -->
+  <section class="view" id="functions">
+    <div class="function-panel" id="functionsList"></div>
+    <p class="section-note" data-i18n="functions.note">Cada función solo se puede activar si su módulo está instalado y es compatible en este dispositivo.</p>
+  </section>
+
+  <!-- SKIN CHANGER -->
+  <section class="view" id="skin">
+    <div class="skin-panel">
+      <h2>Skin Changer</h2>
+      <p class="skin-sub" data-i18n="skin.sub">Outfits y skins en vivo</p>
+      <div class="module-row" id="skinList"></div>
+    </div>
+    <p class="section-note" data-i18n="skin.note">El estado mostrado sale del paquete del módulo y de la transacción aplicada, no de un interruptor simulado.</p>
+  </section>
+
+  <!-- HOLOGRAMAS -->
+  <section class="view" id="holograms">
+    <div class="hologram-panel">
+      <div class="hologram-heading">
+        <h2 data-i18n="holograms.title">Hologramas</h2>
+        <p data-i18n="holograms.sub">Tres espacios independientes: cada uno tiene su propio botón y su propio estado.</p>
+      </div>
+      <div id="hologramsList"></div>
+    </div>
+    <p class="section-note" data-i18n="holograms.note">Si un módulo no está disponible en el dispositivo se indica aquí y el botón queda bloqueado; nunca se muestra como activado.</p>
+  </section>
+
+  <!-- PATCH MANAGER -->
+  <section class="view" id="patches">
+    <div class="patch-header">
+      <div>
+        <h2>PATCH MANAGER</h2>
+        <p data-i18n="patches.sub">Módulos autorizados · paquetes .3106</p>
+      </div>
+      <button class="activate small" type="button" id="importBtn" onclick="importPatch()" data-i18n="patches.import">Importar .3106</button>
+    </div>
+    <div class="patch-list" id="patchList"></div>
+    <div class="patch-detail" id="patchDetail" hidden></div>
+    <p class="section-note" data-i18n="patches.note">Los parches solo se aplican sobre módulos propios de DARK RESET, con copia de seguridad previa y verificación SHA-256. Nunca se tocan archivos de otras apps.</p>
+  </section>
+
+  <!-- AJUSTES -->
+  <section class="view settings-view" id="settings">
+    <div class="settings-head">
+      <button class="done-btn" type="button" onclick="closeSettings()" data-i18n="settings.done">Listo</button>
+      <h2 data-i18n="settings.title">Ajustes</h2>
+    </div>
+
+    <div class="app-identity">
+      <div class="settings-logo"><img src="logo.png" alt="DARK RESET"></div>
+      <div><strong>DARK RESET</strong><span id="settingsVersion">—</span></div>
+    </div>
+
+    <h3 data-i18n="settings.language">Idioma</h3>
+    <div class="settings-card" id="languageCard"></div>
+
+    <h3 data-i18n="settings.sounds">Sonidos de interfaz</h3>
+    <div class="settings-card">
+      <div class="setting-toggle-row">
+        <span class="setting-symbol">◖))</span>
+        <span data-i18n="settings.soundsLabel">Sonidos de interfaz</span>
+        <label class="switch"><input type="checkbox" id="soundsToggle" onchange="setSounds(this.checked)"><i></i></label>
+      </div>
+    </div>
+    <p class="settings-note" data-i18n="settings.soundsNote">Reproduce tonos cortos al interactuar. Se guarda en las preferencias de la app.</p>
+
+    <h3 data-i18n="settings.device">Dispositivo</h3>
+    <div class="settings-card info-card" id="deviceCard"></div>
+
+    <h3 data-i18n="settings.compat">Compatibilidad declarada</h3>
+    <div class="settings-card info-card" id="compatCard"></div>
+    <p class="settings-note" data-i18n="settings.compatNote">Solo se muestra lo que declara cada módulo o lo que se ha comprobado en esta app. Si algo no se ha probado en dispositivo, se indica como tal.</p>
+
+    <h3 data-i18n="settings.diag">Diagnóstico</h3>
+    <div class="settings-card">
+      <button class="diagnostic-row" type="button" onclick="runDiagnostic()">
+        <span class="setting-symbol">♡</span><span data-i18n="settings.diagButton">Diagnóstico Sandbox</span><b>›</b>
+      </button>
+    </div>
+    <div class="settings-card diag-result" id="diagResult" hidden></div>
+    <p class="settings-note small-note" data-i18n="settings.diagNote">Comprobaciones reales del contenedor de la app, la biblioteca de parches y la firma.</p>
+  </section>
+</main>
+
+<nav class="bottom">
+  <button class="tab active" type="button" data-view="home" onclick="show('home')">
+    <svg viewBox="0 0 24 24"><path d="m3 10 9-7 9 7M5 9v12h14V9M9 21v-7h6v7"/></svg>
+    <span data-i18n="nav.home">Inicio</span>
+  </button>
+  <button class="tab" type="button" data-view="functions" onclick="show('functions')">
+    <svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/><circle cx="9" cy="6" r="2"/><circle cx="15" cy="12" r="2"/><circle cx="8" cy="18" r="2"/></svg>
+    <span data-i18n="nav.functions">Funciones</span>
+  </button>
+  <button class="tab" type="button" data-view="skin" onclick="show('skin')">
+    <svg viewBox="0 0 24 24"><path d="M3 4 15 2l3 13-12 3zM9 7h.01M13 7h.01M7 12q3 3 6 0M16 8l5 1-2 12-12-2"/></svg>
+    <span data-i18n="nav.skin">Skin</span>
+  </button>
+  <button class="tab" type="button" data-view="holograms" onclick="show('holograms')">
+    <svg viewBox="0 0 24 24"><path d="M12 2 3.5 7v10L12 22l8.5-5V7L12 2Z"/><path d="m3.5 7 8.5 5 8.5-5M12 12v10"/></svg>
+    <span data-i18n="nav.holograms">Holo</span>
+  </button>
+  <button class="tab" type="button" data-view="patches" onclick="show('patches')">
+    <svg viewBox="0 0 24 24"><path d="M4 7h16v13H4z"/><path d="M8 7V4h8v3M9 12h6M9 16h6"/></svg>
+    <span data-i18n="nav.patches">Patches</span>
+  </button>
+</nav>
+
+<div class="toast" id="toast"></div>
+
+<div class="modal" id="passwordModal" hidden>
+  <div class="modal-card">
+    <h3 data-i18n="modal.unlockTitle">Desbloquear paquete</h3>
+    <p data-i18n="modal.unlockText">Este paquete .3106 está protegido con contraseña. Introduce la contraseña para poder analizarlo y aplicarlo.</p>
+    <input type="password" id="passwordInput" autocomplete="off" placeholder="Contraseña">
+    <div class="modal-actions">
+      <button class="activate ghost" type="button" onclick="closePasswordModal()" data-i18n="modal.cancel">Cancelar</button>
+      <button class="activate" type="button" onclick="submitPassword()" data-i18n="modal.unlock">Desbloquear</button>
+    </div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
