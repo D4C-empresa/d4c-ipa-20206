@@ -26,8 +26,7 @@ jobs:
         env:
           THEOS: /opt/theos
 
-      - name: Build unsigned IPA (Case B: Dylib injection pattern)
-        # This build config is set for unsigned output per project.pbxproj changes
+      - name: Build unsigned IPA
         run: |
           xcodebuild -project DarkReset3016.xcodeproj -scheme DarkReset3016 \
             -configuration Release -sdk iphoneos \
