@@ -32,13 +32,13 @@ jobs:
           xcodebuild -project DarkReset3016.xcodeproj -scheme DarkReset3016 \
             -configuration Release -sdk iphoneos \
             CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" \
-            -derivedDataPath ./build derivedData
+            -derivedDataPath ./build/derivedData
 
       - name: Create IPA from built app
         if: success()
         run: |
           mkdir -p Payload
-          cp -R build/Release-iphoneos/DarkReset3016.app Payload/
+          cp -R build/derivedData/Build/Products/Release-iphoneos/DarkReset3016.app Payload/
           codesign --force --sign - --deep Payload/DarkReset3016.app
           zip -r external.ipa Payload/
 
